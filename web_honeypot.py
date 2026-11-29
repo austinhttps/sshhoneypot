@@ -6,7 +6,7 @@ logging_format = logging.Formatter('%(asctime)s %(message)s')
 
 funnel_logger = logging.getLogger('HTTP Logger')
 funnel_logger.setLevel(logging.INFO)
-funnel_handler = RotatingFileHandler('http_audits.log', maxBytes=2000, backupCount=5)
+funnel_handler = RotatingFileHandler('http_audits.log', maxBytes=5_000_000, backupCount=5)
 funnel_handler.setFormatter(logging_format)
 funnel_logger.addHandler(funnel_handler)
 
@@ -38,6 +38,6 @@ def web_honeypot(input_username="admin", input_password="password"):
 
 def run_web_honeypot(port=5000, input_username="admin", input_password="password"):
     run_web_honeypot_app = web_honeypot(input_username, input_password)
-    run_web_honeypot_app.run(debug=True, port=port, host="0.0.0.0")
+    run_web_honeypot_app.run(debug=False, port=port, host="0.0.0.0")
 
     return run_web_honeypot_app    
